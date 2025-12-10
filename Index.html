@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>E-Souvenir - TechForges</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; }
+        input { margin: 5px 0; padding: 5px; }
+        button { padding: 5px 10px; }
+        .souvenir { margin-top: 20px; border-top: 2px solid #000; padding-top: 10px; }
+    </style>
+</head>
+<body>
+
+<h1>Generate Your E-Souvenir</h1>
+
+<form id="souvenirForm">
+    Guest Name: <input type="text" id="guest_name" required><br>
+    Room Number: <input type="text" id="room_number" required><br>
+    Check-In Date: <input type="date" id="checkin_date" required><br>
+    Check-Out Date: <input type="date" id="checkout_date" required><br>
+    Total Amount Paid: <input type="text" id="total_amount" required><br><br>
+    <button type="submit">Generate E-Souvenir</button>
+</form>
+
+<div class="souvenir" id="souvenir" style="display:none;">
+    <h2>Congratulations! Your Hotel Checkout is Successful</h2>
+    <p>This is your E-Souvenir for completing the stay with us. Please keep it safe and visit us again.</p>
+    <p>Hotel Management gave it to you on: <span id="today"></span></p>
+    <hr>
+    <h3>E-Souvenir Details</h3>
+    <p>Guest Name: <span id="out_guest_name"></span></p>
+    <p>Room Number: <span id="out_room_number"></span></p>
+    <p>Check-In Date: <span id="out_checkin_date"></span></p>
+    <p>Check-Out Date: <span id="out_checkout_date"></span></p>
+    <p>Total Amount Paid: $<span id="out_total_amount"></span></p>
+    <hr>
+    <h3>Coupon Code for 60% Discount on TechForges Tools</h3>
+    <p>Coupon Code: <strong>TECH60OFF</strong></p>
+    <p>Final price after discount: <strong>$1.60</strong></p>
+    <p>Contact: +91 9910944115 for coupon assistance and solving tech issues.</p>
+</div>
+
+<script>
+document.getElementById("souvenirForm").addEventListener("submit", function(e){
+    e.preventDefault(); // prevent page reload
+
+    // Get values
+    const guest_name = document.getElementById("guest_name").value;
+    const room_number = document.getElementById("room_number").value;
+    const checkin_date = document.getElementById("checkin_date").value;
+    const checkout_date = document.getElementById("checkout_date").value;
+    const total_amount = document.getElementById("total_amount").value;
+
+    // Set values in souvenir
+    document.getElementById("out_guest_name").innerText = guest_name;
+    document.getElementById("out_room_number").innerText = room_number;
+    document.getElementById("out_checkin_date").innerText = checkin_date;
+    document.getElementById("out_checkout_date").innerText = checkout_date;
+    document.getElementById("out_total_amount").innerText = total_amount;
+
+    // Set today's date
+    const today = new Date();
+    document.getElementById("today").innerText = today.toLocaleDateString();
+
+    // Show the souvenir
+    document.getElementById("souvenir").style.display = "block";
+});
+</script>
+
+</body>
+</html>
